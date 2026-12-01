@@ -374,3 +374,11 @@ span.btn { opacity: .85; }
   .m-title .m-h { font-size: 1.9rem; font-weight: 700; text-transform: uppercase; line-height: 1.1; margin: 0; }
   .m-title .m-sub { font-size: 15px; font-weight: 700; margin: .35rem 0 0; color: var(--muted); }
 }
+
+/* ---------- Mobile: skills/tools as a tidy two-column list instead of boxes ---------- */
+@media (max-width: 800px) {
+  .cv .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  .cv .chips li { border: 0; border-bottom: 1px solid #1f2540; padding: .55rem 0; font-size: 13px; line-height: 1.35; }
+  .cv .skill-group { font-size: 15px; margin-bottom: .2rem; }
+  .cv .chips + .skill-group { margin-top: 1.6rem; }
+}
