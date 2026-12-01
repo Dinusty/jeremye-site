@@ -346,3 +346,7 @@ span.btn { opacity: .85; }
   .avatar { width: 160px; height: 160px; margin: 0 auto; }
   .timeline li { grid-template-columns: 1fr; gap: .2rem; }
 }
+.skill-group { font-size: 17px; margin: 0 0 .8rem; }
+.chips + .skill-group { margin-top: 1.8rem; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips li { border: 1px solid #2a3150; padding: 6px 12px; font-size: 13.5px; }
