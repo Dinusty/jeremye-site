@@ -350,3 +350,27 @@ span.btn { opacity: .85; }
 .chips + .skill-group { margin-top: 1.8rem; }
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .chips li { border: 1px solid #2a3150; padding: 6px 12px; font-size: 13.5px; }
+
+/* ---------- Mobile header: centered ---------- */
+@media (max-width: 800px) {
+  .site-header { flex-direction: column; justify-content: center; align-items: center; gap: .4rem; text-align: center; }
+  .header-right { justify-content: center; width: 100%; }
+  .nav { justify-content: center; }
+}
+@media (max-width: 800px) {
+  .header-right { flex-wrap: nowrap; gap: .9rem; }
+  .nav { gap: .85rem; font-size: 12.5px; flex-wrap: nowrap; white-space: nowrap; }
+  .socials { gap: .6rem; }
+  .socials a, .socials svg { width: 20px; height: 20px; }
+  .banner.short { padding-top: 110px; }
+}
+
+/* ---------- Mobile: every banner matches the home banner; title moves below ---------- */
+.m-title { display: none; }
+@media (max-width: 800px) {
+  .banner.short { min-height: 128px; padding: 0; }
+  .banner.short .inner { display: none; }
+  .m-title { display: block; text-align: center; padding: 1.4rem var(--side) .4rem; }
+  .m-title .m-h { font-size: 1.9rem; font-weight: 700; text-transform: uppercase; line-height: 1.1; margin: 0; }
+  .m-title .m-sub { font-size: 15px; font-weight: 700; margin: .35rem 0 0; color: var(--muted); }
+}
