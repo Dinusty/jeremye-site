@@ -154,7 +154,7 @@
 
   var shown = null;
 
-  function show(role) {
+  function show(role, glow) {
     var used = ROLE_SKILLS[role.getAttribute("data-role")] || [];
     var changed = role !== shown;
     shown = role;
@@ -164,9 +164,9 @@
       var on = used.indexOf(c.textContent.trim()) !== -1;
       c.classList.toggle("is-used", on);
       // Replay the glow each time a different role lights this chip up.
-      if (changed) {
+      if (changed || glow) {
         c.classList.remove("glow");
-        if (on) { void c.offsetWidth; c.classList.add("glow"); }
+        if (on && glow) { void c.offsetWidth; c.classList.add("glow"); }
       }
     });
   }
@@ -187,7 +187,7 @@
     // Tap (or click) pins a role so it stays highlighted while scrolling to the chips; tap again to unpin.
     role.addEventListener("click", function () {
       pinned = pinned === role ? null : role;
-      if (pinned) show(role); else clear();
+      if (pinned) show(role, true); else clear();
     });
   });
 })();

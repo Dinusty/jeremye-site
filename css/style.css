@@ -397,7 +397,7 @@ span.btn { opacity: .85; }
 /* Selected chips flash brighter with a soft glow, then settle to the selected look */
 @keyframes chipGlow {
   0%   { opacity: .3; background: transparent; color: var(--text); border-color: #2a3150; box-shadow: 0 0 0 0 rgba(255,255,255,0); }
-  35%  { opacity: 1; background: #fff; color: var(--navy); border-color: #fff; box-shadow: 0 0 18px 4px rgba(255,255,255,.55); }
+  35%  { opacity: 1; background: #f7f7f7; color: var(--navy); border-color: #f7f7f7; box-shadow: 0 0 10px 1px rgba(255,255,255,.25); }
   100% { opacity: 1; background: var(--text); color: var(--navy); border-color: var(--text); box-shadow: 0 0 0 0 rgba(255,255,255,0); }
 }
 .role-active .chips li.is-used.glow { animation: chipGlow .9s ease-out; }
