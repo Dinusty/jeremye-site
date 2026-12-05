@@ -152,18 +152,31 @@
   var grid = document.querySelector(".cv-grid");
   var pinned = null;
 
+  var shown = null;
+
   function show(role) {
     var used = ROLE_SKILLS[role.getAttribute("data-role")] || [];
+    var changed = role !== shown;
+    shown = role;
     grid.classList.add("role-active");
     roles.forEach(function (r) { r.classList.toggle("is-active", r === role); });
-    chips.forEach(function (c) { c.classList.toggle("is-used", used.indexOf(c.textContent.trim()) !== -1); });
+    chips.forEach(function (c) {
+      var on = used.indexOf(c.textContent.trim()) !== -1;
+      c.classList.toggle("is-used", on);
+      // Replay the glow each time a different role lights this chip up.
+      if (changed) {
+        c.classList.remove("glow");
+        if (on) { void c.offsetWidth; c.classList.add("glow"); }
+      }
+    });
   }
 
   function clear() {
     if (pinned) { show(pinned); return; }
+    shown = null;
     grid.classList.remove("role-active");
     roles.forEach(function (r) { r.classList.remove("is-active"); });
-    chips.forEach(function (c) { c.classList.remove("is-used"); });
+    chips.forEach(function (c) { c.classList.remove("is-used", "glow"); });
   }
 
   roles.forEach(function (role) {
