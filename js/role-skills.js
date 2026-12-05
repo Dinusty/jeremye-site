@@ -1,4 +1,4 @@
-// About page: hover, focus or tap a timeline role to highlight the skill and tool chips used in it.
+// About page: click or tap a timeline role to highlight the skill and tool chips used in it.
 // Data comes from the Role Skills Editor artifact (map/main).
 (function () {
   var ROLE_SKILLS = {
@@ -150,44 +150,31 @@
   var chips = document.querySelectorAll(".chips li");
   if (!roles.length || !chips.length) return;
   var grid = document.querySelector(".cv-grid");
-  var pinned = null;
 
-  var shown = null;
-
-  function show(role, glow) {
+  // Select a role: its chips turn on; with glow, they flash brighter and settle.
+  function select(role, glow) {
     var used = ROLE_SKILLS[role.getAttribute("data-role")] || [];
-    var changed = role !== shown;
-    shown = role;
     grid.classList.add("role-active");
-    roles.forEach(function (r) { r.classList.toggle("is-active", r === role); });
+    roles.forEach(function (r) {
+      r.classList.toggle("is-active", r === role);
+      r.setAttribute("aria-pressed", r === role ? "true" : "false");
+    });
     chips.forEach(function (c) {
       var on = used.indexOf(c.textContent.trim()) !== -1;
       c.classList.toggle("is-used", on);
-      // Replay the glow each time a different role lights this chip up.
-      if (changed || glow) {
-        c.classList.remove("glow");
-        if (on && glow) { void c.offsetWidth; c.classList.add("glow"); }
-      }
+      c.classList.remove("glow");
+      if (on && glow) { void c.offsetWidth; c.classList.add("glow"); }
     });
-  }
-
-  function clear() {
-    if (pinned) { show(pinned); return; }
-    shown = null;
-    grid.classList.remove("role-active");
-    roles.forEach(function (r) { r.classList.remove("is-active"); });
-    chips.forEach(function (c) { c.classList.remove("is-used", "glow"); });
   }
 
   roles.forEach(function (role) {
-    role.addEventListener("mouseenter", function () { show(role); });
-    role.addEventListener("mouseleave", clear);
-    role.addEventListener("focus", function () { show(role); });
-    role.addEventListener("blur", clear);
-    // Tap (or click) pins a role so it stays highlighted while scrolling to the chips; tap again to unpin.
-    role.addEventListener("click", function () {
-      pinned = pinned === role ? null : role;
-      if (pinned) show(role, true); else clear();
+    role.setAttribute("role", "button");
+    role.addEventListener("click", function () { select(role, true); });
+    role.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(role, true); }
     });
   });
+
+  // Start with the current (first) role selected, no glow.
+  select(roles[0], false);
 })();
