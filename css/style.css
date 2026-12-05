@@ -382,3 +382,15 @@ span.btn { opacity: .85; }
   .cv .skill-group { font-size: 15px; margin-bottom: .2rem; }
   .cv .chips + .skill-group { margin-top: 1.6rem; }
 }
+
+/* About: highlight the chips used in a hovered/tapped timeline role */
+.role-hint { color: var(--muted); font-size: 13px; margin: -.4rem 0 1.2rem; }
+.timeline li[data-role] { cursor: pointer; transition: opacity .2s; outline: none; }
+.timeline li[data-role]:focus-visible h3 { text-decoration: underline; }
+.timeline li[data-role]::before { transition: transform .2s; }
+.role-active .timeline li[data-role] { opacity: .45; }
+.role-active .timeline li.is-active { opacity: 1; }
+.role-active .timeline li.is-active::before { transform: scale(1.4); }
+.chips li { transition: opacity .2s, border-color .2s, background-color .2s, color .2s; }
+.role-active .chips li { opacity: .3; }
+.role-active .chips li.is-used { opacity: 1; border-color: var(--text); background: var(--text); color: var(--navy); }
