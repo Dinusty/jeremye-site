@@ -67,7 +67,8 @@
       "3ds Max",
       "Photoshop",
       "Perforce",
-      "ZBrush"
+      "ZBrush",
+      "Maya"
     ],
     "lead": [
       "Environment Art",
@@ -98,7 +99,8 @@
       "Confluence",
       "Miro",
       "RedPen Feedback",
-      "In Engine Examples"
+      "In Engine Examples",
+      "Art Direction"
     ],
     "turn10": [
       "3ds Max",
@@ -126,7 +128,8 @@
       "Problem Solving",
       "Communication",
       "Playtesting & Experience Review",
-      "Snowblind Editor"
+      "Snowblind Editor",
+      "Digital Sculpting"
     ],
     "zombie": [
       "Environment Art",
