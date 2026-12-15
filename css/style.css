@@ -383,21 +383,5 @@ span.btn { opacity: .85; }
   .cv .chips + .skill-group { margin-top: 1.6rem; }
 }
 
-/* About: highlight the chips used in the selected timeline role */
-.role-hint { color: var(--muted); font-size: 13px; margin: -.4rem 0 1.2rem; }
-.timeline li[data-role] { cursor: pointer; transition: opacity .2s; outline: none; }
-.timeline li[data-role]:hover h3, .timeline li[data-role]:focus-visible h3 { text-decoration: underline; text-underline-offset: 3px; }
-.timeline li[data-role]::before { transition: transform .2s; }
-.timeline li[data-role]:hover::before, .timeline li[data-role]:focus-visible::before { transform: scale(1.4); }
-.chips li { transition: border-color .2s, background-color .2s, color .2s; }
-.role-active .chips li.is-used { border-color: var(--text); background: var(--text); color: var(--navy); }
-/* Chips in the clicked role flash brighter with a glow, then settle to the selected look */
-@keyframes chipGlow {
-  0%   { background: transparent; color: var(--text); border-color: #2a3150; box-shadow: 0 0 0 0 rgba(255,255,255,0); }
-  30%  { background: #fff; color: var(--navy); border-color: #fff; box-shadow: 0 0 14px 3px rgba(255,255,255,.45); }
-  100% { background: var(--text); color: var(--navy); border-color: var(--text); box-shadow: 0 0 0 0 rgba(255,255,255,0); }
-}
-.role-active .chips li.is-used.glow { animation: chipGlow 1.1s ease-out; }
-@media (prefers-reduced-motion: reduce) { .role-active .chips li.is-used.glow { animation: none; } }
 .post-card + .post-card { margin-top: 3rem; }
 .post-card img, .post img { border-radius: 3px; }
