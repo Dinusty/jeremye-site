@@ -400,3 +400,4 @@ span.btn { opacity: .85; }
 .role-active .chips li.is-used.glow { animation: chipGlow 1.1s ease-out; }
 @media (prefers-reduced-motion: reduce) { .role-active .chips li.is-used.glow { animation: none; } }
 .post-card + .post-card { margin-top: 3rem; }
+.post-card img, .post img { border-radius: 3px; }
