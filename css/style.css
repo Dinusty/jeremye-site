@@ -127,7 +127,7 @@ span.btn { opacity: .85; }
 .page h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 1rem; }
 .page h3 { font-size: 18.5px; margin: 1.5rem 0 .5rem; }
 .stream-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; }
-.post-card { display: grid; grid-template-columns: 320px 1fr; gap: 2rem; align-items: center; text-decoration: none; }
+.post-card { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; align-items: center; text-decoration: none; }
 .post-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .post-card .meta { font-size: 13px; color: var(--muted); }
 .post-card h3 { font-size: 24px; margin: .3rem 0 .6rem; }
