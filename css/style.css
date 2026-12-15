@@ -388,10 +388,7 @@ span.btn { opacity: .85; }
 .timeline li[data-role] { cursor: pointer; transition: opacity .2s; outline: none; }
 .timeline li[data-role]:hover h3, .timeline li[data-role]:focus-visible h3 { text-decoration: underline; text-underline-offset: 3px; }
 .timeline li[data-role]::before { transition: transform .2s; }
-.role-active .timeline li[data-role] { opacity: .5; }
-.role-active .timeline li[data-role]:hover { opacity: .8; }
-.role-active .timeline li.is-active { opacity: 1; }
-.role-active .timeline li.is-active::before { transform: scale(1.4); }
+.timeline li[data-role]:hover::before, .timeline li[data-role]:focus-visible::before { transform: scale(1.4); }
 .chips li { transition: border-color .2s, background-color .2s, color .2s; }
 .role-active .chips li.is-used { border-color: var(--text); background: var(--text); color: var(--navy); }
 /* Chips in the clicked role flash brighter with a glow, then settle to the selected look */
